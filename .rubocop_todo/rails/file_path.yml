@@ -4,7 +4,6 @@ Rails/FilePath:
   Exclude:
     - 'app/controllers/help_controller.rb'
     - 'app/helpers/startupjs_helper.rb'
-    - 'app/models/clusters/concerns/application_data.rb'
     - 'app/models/concerns/cross_database_modification.rb'
     - 'app/serializers/review_app_setup_entity.rb'
     - 'app/services/projects/readme_renderer_service.rb'
