@@ -85,6 +85,16 @@ describe('~/lib/utils/ref_validator', () => {
         'control-character\x15',
         validationMessages.ControlCharactersValidationMessage,
       ],
+      [
+        'control-character x1a',
+        'control-character\x1a',
+        validationMessages.ControlCharactersValidationMessage,
+      ],
+      [
+        'control-character x1f',
+        'control-character\x1f',
+        validationMessages.ControlCharactersValidationMessage,
+      ],
     ])('tag with name "%s"', (_, tagName, validationMessage) => {
       it(`should be invalid with validation message "${validationMessage}"`, () => {
         const result = validateTag(tagName);
