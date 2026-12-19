@@ -2,7 +2,7 @@ query getGroupMergeRequestsCount(
   $fullPath: ID!
   $search: String
   $approvedBy: [String!]
-  $assigneeUsernames: String
+  $assigneeUsernames: [String!]
   $assigneeWildcardId: AssigneeWildcardId
   $reviewerUsername: String
   $reviewerWildcardId: ReviewerWildcardId
@@ -32,7 +32,7 @@ query getGroupMergeRequestsCount(
       state: opened
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId
@@ -62,7 +62,7 @@ query getGroupMergeRequestsCount(
       state: merged
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId
@@ -92,7 +92,7 @@ query getGroupMergeRequestsCount(
       state: closed
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId
@@ -122,7 +122,7 @@ query getGroupMergeRequestsCount(
       state: all
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId
