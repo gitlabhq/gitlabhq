@@ -15,7 +15,7 @@ const DISALLOWED_SEQUENCE_POSTFIXES = ['.lock', '.'];
 const DISALLOWED_SEQUENCE_PREFIXES = ['.'];
 
 // eslint-disable-next-line no-control-regex
-const CONTROL_CHARACTERS_REGEX = /[\x00-\x19\x7f]/;
+const CONTROL_CHARACTERS_REGEX = /[\x00-\x1f\x7f]/;
 
 const toReadableString = (array) => array.map((item) => `"${item}"`).join(', ');
 
