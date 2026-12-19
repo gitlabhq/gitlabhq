@@ -12,7 +12,9 @@ RSpec.describe WikiHelper, feature_category: :wiki do
       expect(helper).to receive(:breadcrumb_title).with(page.human_title)
       expect(helper).to receive(:wiki_breadcrumb_collapsed_links).with(page.slug)
       expect(helper).to receive(:page_title).with(page.human_title, 'Wiki')
-      expect(helper).to receive(:add_to_breadcrumbs).with('Wiki', helper.wiki_path(page.wiki))
+      expect(helper).to receive(:add_to_breadcrumbs).with(
+        'Wiki', helper.wiki_path(page.wiki, action: :index)
+      )
 
       helper.wiki_page_title(page)
     end
@@ -21,7 +23,9 @@ RSpec.describe WikiHelper, feature_category: :wiki do
       expect(helper).to receive(:breadcrumb_title).with(page.human_title)
       expect(helper).to receive(:wiki_breadcrumb_collapsed_links).with(page.slug)
       expect(helper).to receive(:page_title).with('Edit', page.human_title, 'Wiki')
-      expect(helper).to receive(:add_to_breadcrumbs).with('Wiki', helper.wiki_path(page.wiki))
+      expect(helper).to receive(:add_to_breadcrumbs).with(
+        'Wiki', helper.wiki_path(page.wiki, action: :index)
+      )
 
       helper.wiki_page_title(page, 'Edit')
     end
@@ -31,7 +35,19 @@ RSpec.describe WikiHelper, feature_category: :wiki do
       expect(helper).not_to receive(:breadcrumb_title)
       expect(helper).not_to receive(:wiki_breadcrumb_collapsed_links)
       expect(helper).to receive(:page_title).with('Wiki')
-      expect(helper).to receive(:add_to_breadcrumbs).with('Wiki', helper.wiki_path(page.wiki))
+      expect(helper).to receive(:add_to_breadcrumbs).with(
+        'Wiki', helper.wiki_path(page.wiki, action: :index)
+      )
+
+      helper.wiki_page_title(page)
+    end
+
+    it 'links the Wiki breadcrumb to the wiki index instead of the home page' do
+      allow(helper).to receive(:breadcrumb_title)
+      allow(helper).to receive(:wiki_breadcrumb_collapsed_links)
+      allow(helper).to receive(:page_title)
+
+      expect(helper).to receive(:add_to_breadcrumbs).with('Wiki', end_with('/wikis'))
 
       helper.wiki_page_title(page)
     end

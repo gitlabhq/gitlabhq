@@ -14,7 +14,7 @@ module WikiHelper
 
     titles << action if action
     page_title(*titles.reverse)
-    add_to_breadcrumbs(_('Wiki'), wiki_path(page.wiki))
+    add_to_breadcrumbs(_('Wiki'), wiki_path(page.wiki, action: :index))
   end
 
   def wiki_sidebar_toggle_button
