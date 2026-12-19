@@ -269,16 +269,15 @@ describe('MarkdownTableCleanup', () => {
       expect(formatMarkdownTable(input)).toBe(output);
     });
 
-    // eslint-disable-next-line jest/no-disabled-tests
-    it.skip('handles escaped pipe characters in cells', () => {
+    it('handles escaped pipe characters in cells', () => {
       const input = [
         '| Pipes | Content |',
         '|---- |---- |',
         '| \\| escaped | normal \\| pipe |',
       ].join('\n');
       const output = [
-        '| Pipes      | Content       |',
-        '|------------|---------------|',
+        '| Pipes      | Content        |',
+        '|------------|----------------|',
         '| \\| escaped | normal \\| pipe |',
       ].join('\n');
       expect(formatMarkdownTable(input)).toBe(output);

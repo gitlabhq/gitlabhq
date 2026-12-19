@@ -8,14 +8,30 @@ const ROW_REGEXP = /^(\s*)(\|.*\|)\s*$/;
 // For detecting/extracting a table header separator row
 const HEADER_SEPARATOR_REGEXP = /^:?-+:?$/;
 
-// Parse table cells from a row, handling empty cells between consecutive pipes
+// Parse table cells from a row, handling empty cells between consecutive pipes.
+// A pipe preceded by a backslash is escaped and stays part of the cell content.
 function parseCells(row) {
-  return row
-    .replace(/\|\s*/g, '| ')
-    .trim()
-    .split('|')
-    .map((cell) => cell.trim())
-    .slice(1, -1);
+  const cells = [];
+  let cell = '';
+  let escaped = false;
+
+  for (const char of row.trim()) {
+    if (escaped) {
+      cell += char;
+      escaped = false;
+    } else if (char === '\\') {
+      cell += char;
+      escaped = true;
+    } else if (char === '|') {
+      cells.push(cell);
+      cell = '';
+    } else {
+      cell += char;
+    }
+  }
+  cells.push(cell);
+
+  return cells.map((c) => c.trim()).slice(1, -1);
 }
 
 // Check if all cells in a row represent a header separator
