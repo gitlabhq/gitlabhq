@@ -9,7 +9,7 @@ query getProjectMergeRequests(
   $state: MergeRequestState
   $search: String
   $approvedBy: [String!]
-  $assigneeUsernames: String
+  $assigneeUsernames: [String!]
   $assigneeWildcardId: AssigneeWildcardId
   $reviewerUsername: String
   $reviewerWildcardId: ReviewerWildcardId
@@ -43,7 +43,7 @@ query getProjectMergeRequests(
       state: $state
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId

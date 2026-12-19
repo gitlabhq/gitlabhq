@@ -10,7 +10,7 @@ query getGroupMergeRequests(
   $search: String
   $in: [IssuableSearchableField!]
   $approvedBy: [String!]
-  $assigneeUsernames: String
+  $assigneeUsernames: [String!]
   $assigneeWildcardId: AssigneeWildcardId
   $reviewerUsername: String
   $reviewerWildcardId: ReviewerWildcardId
@@ -45,7 +45,7 @@ query getGroupMergeRequests(
       search: $search
       in: $in
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId

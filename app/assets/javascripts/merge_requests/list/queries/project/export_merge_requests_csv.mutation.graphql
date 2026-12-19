@@ -4,7 +4,7 @@ mutation exportProjectMergeRequestsCsv(
   $state: MergeRequestState
   $search: String
   $approvedBy: [String!]
-  $assigneeUsernames: String
+  $assigneeUsernames: [String!]
   $assigneeWildcardId: AssigneeWildcardId
   $reviewerUsername: String
   $reviewerWildcardId: ReviewerWildcardId
@@ -33,7 +33,7 @@ mutation exportProjectMergeRequestsCsv(
       state: $state
       search: $search
       approvedBy: $approvedBy
-      assigneeUsername: $assigneeUsernames
+      assigneeUsernames: $assigneeUsernames
       assigneeWildcardId: $assigneeWildcardId
       reviewerUsername: $reviewerUsername
       reviewerWildcardId: $reviewerWildcardId
