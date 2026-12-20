@@ -65,6 +65,7 @@ describe('getSystemColorScheme', () => {
 });
 
 describe('listenSystemColorSchemeChange', () => {
+  const originalMatchMedia = window.matchMedia;
   let mockMedia;
 
   beforeEach(() => {
@@ -74,6 +75,10 @@ describe('listenSystemColorSchemeChange', () => {
       removeEventListener: jest.fn(),
     };
     window.matchMedia = jest.fn().mockReturnValue(mockMedia);
+  });
+
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
   });
 
   it('adds event listener for color scheme changes', () => {
@@ -97,12 +102,45 @@ describe('listenSystemColorSchemeChange', () => {
     expect(callback).toHaveBeenCalledWith('gl-light');
   });
 
-  it('removes event listener when removeListenerSystemColorSchemeChange is called', () => {
+  it('removes the same listener from the original media query', () => {
     const callback = jest.fn();
     listenSystemColorSchemeChange(callback);
+    window.matchMedia.mockReturnValue({ removeEventListener: jest.fn() });
     removeListenerSystemColorSchemeChange(callback);
 
-    expect(mockMedia.removeEventListener).toHaveBeenCalledWith('change', expect.any(Function));
+    const addedListener = mockMedia.addEventListener.mock.calls[0][1];
+    expect(mockMedia.removeEventListener).toHaveBeenCalledWith('change', addedListener);
+  });
+
+  it('subscribes a callback once and allows it to subscribe again after removal', () => {
+    const callback = jest.fn();
+    listenSystemColorSchemeChange(callback);
+    listenSystemColorSchemeChange(callback);
+    expect(mockMedia.addEventListener).toHaveBeenCalledTimes(1);
+
+    removeListenerSystemColorSchemeChange(callback);
+    listenSystemColorSchemeChange(callback);
+    expect(mockMedia.addEventListener).toHaveBeenCalledTimes(2);
+  });
+
+  it('only removes the event listener for the given callback', () => {
+    const firstCallback = jest.fn();
+    const secondCallback = jest.fn();
+    listenSystemColorSchemeChange(firstCallback);
+    listenSystemColorSchemeChange(secondCallback);
+    removeListenerSystemColorSchemeChange(firstCallback);
+
+    expect(mockMedia.removeEventListener).toHaveBeenCalledTimes(1);
+    expect(mockMedia.removeEventListener).toHaveBeenCalledWith(
+      'change',
+      mockMedia.addEventListener.mock.calls[0][1],
+    );
+  });
+
+  it('does not remove an event listener for a callback that was not registered', () => {
+    removeListenerSystemColorSchemeChange(jest.fn());
+
+    expect(mockMedia.removeEventListener).not.toHaveBeenCalled();
   });
 });
 
